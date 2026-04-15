@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriConnect – Smart Farming & Retail Marketplace</title>
+  <meta name="description" content="AgriConnect connects farmers directly with retailers. Sell crops, get fair prices, and grow your agricultural business with smart technology." />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .nav-links .btn { padding: 8px 20px; }
+    .hero-card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .hero-card-top .hc-icon { width: 44px; height: 44px; background: linear-gradient(135deg,#16a34a,#84cc16); border-radius: 12px; display:flex; align-items:center; justify-content:center; font-size:1.3rem; }
+    .hero-card-top h4 { font-size: 1rem; margin-bottom: 2px; }
+    .hero-card-top p { font-size: 0.75rem; color: #94a3b8; }
+    .mini-chart { display: flex; align-items: flex-end; gap: 4px; height: 50px; margin-top: 12px; }
+    .mini-bar { flex: 1; background: linear-gradient(180deg,#16a34a,#84cc16); border-radius: 3px 3px 0 0; opacity: 0.8; }
+    .testimonial-section { background: white; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+    .testimonial-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; }
+    .testimonial-stars { color: #f59e0b; font-size: 0.85rem; margin-bottom: 12px; }
+    .testimonial-text { font-size: 0.9rem; line-height: 1.8; color: var(--text-secondary); margin-bottom: 20px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg,#16a34a,#84cc16); display:flex; align-items:center; justify-content:center; color:white; font-weight:700; }
+    .author-name { font-weight: 600; font-size: 0.875rem; }
+    .author-role { font-size: 0.75rem; color: var(--text-muted); }
+    @media(max-width:768px){ .testimonials-grid{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="landing-nav">
+  <div class="nav-brand">
+    <div class="logo">🌱</div>
+    <span>AgriConnect</span>
+  </div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="login.html" class="btn btn-outline btn-sm">Login</a>
+    <a href="login.html#signup" class="btn btn-primary btn-sm">Get Started</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">🌾 India's Smartest Farm-to-Market Platform</div>
+      <h1>Grow More.<br><span class="highlight">Earn More.</span><br>Connect Better.</h1>
+      <p>AgriConnect bridges the gap between farmers and retailers. Get real-time market prices, AI crop recommendations, and direct access to buyers — all in one platform.</p>
+      <div class="hero-actions">
+        <a href="login.html#signup" class="btn btn-primary btn-lg">🌱 Start as Farmer</a>
+        <a href="login.html#signup" class="btn btn-outline btn-lg">🏪 Start as Retailer</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-card-float">
+        <div class="hero-card-top">
+          <div class="hc-icon">📈</div>
+          <div>
+            <h4>Market Prices Live</h4>
+            <p>Updated every 30 mins</p>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:#475569;margin-bottom:6px;">
+            <span>Wheat</span><span style="font-weight:700;color:#16a34a;">₹2,280/q ↑</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:#475569;margin-bottom:6px;">
+            <span>Rice</span><span style="font-weight:700;color:#16a34a;">₹4,200/q ↑</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:#475569;margin-bottom:6px;">
+            <span>Cotton</span><span style="font-weight:700;color:#16a34a;">₹6,750/q ↑</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:#475569;margin-bottom:6px;">
+            <span>Tomato</span><span style="font-weight:700;color:#ef4444;">₹1,350/q ↓</span>
+          </div>
+        </div>
+        <div class="mini-chart">
+          <div class="mini-bar" style="height:30%"></div>
+          <div class="mini-bar" style="height:55%"></div>
+          <div class="mini-bar" style="height:40%"></div>
+          <div class="mini-bar" style="height:70%"></div>
+          <div class="mini-bar" style="height:60%"></div>
+          <div class="mini-bar" style="height:85%"></div>
+          <div class="mini-bar" style="height:75%"></div>
+          <div class="mini-bar" style="height:100%"></div>
+        </div>
+        <div class="stat-grid">
+          <div class="hero-stat"><div class="value">2.4L+</div><div class="label">Farmers</div></div>
+          <div class="hero-stat"><div class="value">₹840Cr</div><div class="label">Traded</div></div>
+          <div class="hero-stat"><div class="value">18K+</div><div class="label">Retailers</div></div>
+          <div class="hero-stat"><div class="value">98%</div><div class="label">Satisfied</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="section" id="features">
+  <div class="section-header">
+    <div class="section-tag">✨ Features</div>
+    <h2>Everything You Need to Succeed</h2>
+    <p>From planting to profit — AgriConnect handles every step of your agricultural journey with intelligent tools.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🌿</div>
+      <h4>Smart Crop Recommendations</h4>
+      <p>Get AI-powered suggestions based on your soil type, location, and season for maximum yield and profit.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💰</div>
+      <h4>Profit Calculator</h4>
+      <p>Input your land size and budget to get detailed cost breakdowns, labor estimates, and profit forecasts.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h4>Live Market Prices</h4>
+      <p>Track real-time mandi prices across India. Never undersell your crops again with up-to-date data.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🤝</div>
+      <h4>Direct Marketplace</h4>
+      <p>Sell directly to verified retailers and wholesalers. No middlemen, better prices, faster payments.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💼</div>
+      <h4>Bidding System</h4>
+      <p>Retailers compete with bids on your listings so you always get the best market-driven price.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🌦️</div>
+      <h4>Weather Integration</h4>
+      <p>Local weather forecasts and farming advice to help you plan operations and protect your crops.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🧪</div>
+      <h4>Fertilizer Guidance</h4>
+      <p>Stage-by-stage fertilizer and micronutrient recommendations tailored to your crop and soil.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📅</div>
+      <h4>Crop Lifecycle Tracker</h4>
+      <p>Visual timeline of every growth stage from sowing to harvest with actionable farming tips.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔔</div>
+      <h4>Smart Notifications</h4>
+      <p>Real-time alerts for buyer requests, bid updates, market price changes, and more.</p>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="section how-it-works" id="how-it-works">
+  <div class="section-header">
+    <div class="section-tag">🚀 Process</div>
+    <h2>Start in 4 Simple Steps</h2>
+    <p>Join thousands of farmers and retailers already growing their business with AgriConnect.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <h5>Create Account</h5>
+      <p>Sign up as a farmer or retailer in under 2 minutes with your basic details.</p>
+    </div>
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <h5>Set Up Profile</h5>
+      <p>Add your location, soil type, and crop preferences for personalized recommendations.</p>
+    </div>
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <h5>List or Browse</h5>
+      <p>Farmers list crops; retailers browse and send requests or place bids instantly.</p>
+    </div>
+    <div class="step-item">
+      <div class="step-num">4</div>
+      <h5>Connect & Trade</h5>
+      <p>Accept deals, share contact details, and complete transactions directly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats-section">
+  <h2 style="color:white;margin-bottom:12px;">Trusted by Farmers Across India</h2>
+  <p style="color:rgba(255,255,255,0.75);margin-bottom:50px;font-size:1.05rem;">Real numbers from real people growing real results</p>
+  <div class="stats-grid">
+    <div class="stat-item"><div class="num">2.4L+</div><div class="label">Active Farmers</div></div>
+    <div class="stat-item"><div class="num">18K+</div><div class="label">Verified Retailers</div></div>
+    <div class="stat-item"><div class="num">₹840Cr</div><div class="label">Total Traded</div></div>
+    <div class="stat-item"><div class="num">28</div><div class="label">States Covered</div></div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="section testimonial-section" id="testimonials">
+  <div class="section-header">
+    <div class="section-tag">💬 Reviews</div>
+    <h2>What Our Users Say</h2>
+    <p>Real stories from farmers and retailers who transformed their business with AgriConnect.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"AgriConnect helped me sell my wheat crop at ₹2,400/quintal directly instead of ₹1,900 through the middleman. Saved me over ₹2.5 lakhs this season alone!"</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">R</div>
+        <div><div class="author-name">Ramesh Patel</div><div class="author-role">Wheat Farmer, Gujarat</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"As a retailer, I can now source fresh produce directly from hundreds of farmers. The bidding system is brilliant — fair for everyone and super transparent."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">S</div>
+        <div><div class="author-name">Sunita Sharma</div><div class="author-role">Wholesale Retailer, Delhi</div></div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"The crop recommendations based on my soil type were spot on! Switched to soybean from cotton and my profit doubled. The lifecycle tracker is excellent too."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">A</div>
+        <div><div class="author-name">Arjun Singh</div><div class="author-role">Multi-crop Farmer, MP</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-box">
+    <div style="font-size:3rem;margin-bottom:16px;">🌱</div>
+    <h2>Ready to Transform Your Farm?</h2>
+    <p>Join 2.4 lakh farmers already using AgriConnect to grow smarter, earn more, and connect directly with buyers.</p>
+    <div class="cta-buttons">
+      <a href="login.html#signup" class="btn btn-primary btn-lg">Create Free Account</a>
+      <a href="login.html" class="btn btn-outline btn-lg">Login →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="landing-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-brand">
+          <div class="logo">🌱</div>
+          <span>AgriConnect</span>
+        </div>
+        <p>India's most trusted smart farming and retail marketplace. Connecting farmers and retailers for a better agricultural future.</p>
+      </div>
+      <div class="footer-col">
+        <h6>For Farmers</h6>
+        <a href="#">Crop Recommendations</a>
+        <a href="#">Market Prices</a>
+        <a href="#">Profit Calculator</a>
+        <a href="#">Sell Crops</a>
+      </div>
+      <div class="footer-col">
+        <h6>For Retailers</h6>
+        <a href="#">Browse Crops</a>
+        <a href="#">Place Bids</a>
+        <a href="#">Send Requests</a>
+        <a href="#">Find Farmers</a>
+      </div>
+      <div class="footer-col">
+        <h6>Company</h6>
+        <a href="#">About Us</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 AgriConnect. All rights reserved.</span>
+      <span>Made with 🌿 for Indian Farmers</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

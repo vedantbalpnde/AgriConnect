@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login / Signup | AgriConnect</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .auth-right {
+        overflow-y: auto;
+        max-height: 100vh;
+    }
+    .auth-right::-webkit-scrollbar {
+        width: 4px;
+    }
+  </style>
+</head>
+<body class="auth-page">
+
+  <div class="auth-container">
+    <div class="auth-left">
+      <div class="auth-left-content">
+        <a href="index.html" class="logo-mark">🌱</a>
+        <h2>Welcome to AgriConnect</h2>
+        <p>Connecting farmers directly with retailers for a smarter agricultural marketplace.</p>
+      </div>
+      <div class="auth-features">
+        <div class="auth-feature">
+          <div class="check">✓</div>
+          <span>Fair prices through direct connection</span>
+        </div>
+        <div class="auth-feature">
+          <div class="check">✓</div>
+          <span>AI-based crop recommendations</span>
+        </div>
+        <div class="auth-feature">
+          <div class="check">✓</div>
+          <span>Real-time market price tracking</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-right">
+      <div id="auth-header" class="auth-header">
+        <h3 id="auth-title">Login to Account</h3>
+        <p id="auth-subtitle">Welcome back! Please enter your details.</p>
+      </div>
+
+      <div class="auth-tabs" id="auth-tabs">
+        <div class="auth-tab active" id="tab-login" onclick="switchAuthMode('login')">Login</div>
+        <div class="auth-tab" id="tab-signup" onclick="switchAuthMode('signup')">Sign Up</div>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <div class="input-with-icon">
+            <span class="icon">📧</span>
+            <input type="email" id="login-email" class="form-control" placeholder="example@email.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-with-icon">
+            <span class="icon">🔒</span>
+            <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+          <a href="#" class="text-xs text-green font-semibold">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary w-full btn-lg">Login to Account</button>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signup-form" class="hidden">
+        <div class="role-selector">
+          <div class="role-card selected" id="role-farmer" onclick="selectRole('farmer')">
+            <div class="role-icon">🧑‍🌾</div>
+            <div class="role-name">Farmer</div>
+            <div class="role-desc">Sell your crops</div>
+          </div>
+          <div class="role-card" id="role-retailer" onclick="selectRole('retailer')">
+            <div class="role-icon">🏪</div>
+            <div class="role-name">Retailer</div>
+            <div class="role-desc">Buy fresh crops</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="signup-name" class="form-control" placeholder="Enter your full name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="signup-email" class="form-control" placeholder="example@email.com" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Phone Number</label>
+            <input type="tel" id="signup-phone" class="form-control" placeholder="9876543210">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Location (City)</label>
+            <input type="text" id="signup-location" class="form-control" placeholder="Amritsar">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="signup-password" class="form-control" placeholder="Create a password" required minlength="6">
+        </div>
+
+        <!-- Additional Farmer Fields -->
+        <div id="farmer-only-fields">
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label">Land Size (Acres)</label>
+                    <input type="number" id="signup-land" class="form-control" placeholder="5.5" step="0.1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Soil Type</label>
+                    <select id="signup-soil" class="form-control form-select">
+                        <option value="loamy">Loamy</option>
+                        <option value="clay">Clay</option>
+                        <option value="sandy">Sandy</option>
+                        <option value="black">Black</option>
+                        <option value="alluvial">Alluvial</option>
+                        <option value="laterite">Laterite</option>
+                        <option value="red">Red</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-full btn-lg">Create Account</button>
+      </form>
+
+      <div class="auth-footer" id="auth-footer-text">
+        Don't have an account? <a href="javascript:void(0)" onclick="switchAuthMode('signup')">Sign Up Free</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="script.js"></script>
+  <script>
+    // Local UI Handling for Login/Signup Switch
+    let currentMode = 'login';
+    window.selectedRole = 'farmer';
+
+    function switchAuthMode(mode) {
+      currentMode = mode;
+      const loginForm = document.getElementById('login-form');
+      const signupForm = document.getElementById('signup-form');
+      const tabLogin = document.getElementById('tab-login');
+      const tabSignup = document.getElementById('tab-signup');
+      const authTitle = document.getElementById('auth-title');
+      const authSubtitle = document.getElementById('auth-subtitle');
+      const footerText = document.getElementById('auth-footer-text');
+
+      if (mode === 'login') {
+        loginForm.classList.remove('hidden');
+        signupForm.classList.add('hidden');
+        tabLogin.classList.add('active');
+        tabSignup.classList.remove('active');
+        authTitle.innerText = "Login to Account";
+        authSubtitle.innerText = "Welcome back! Please enter your details.";
+        footerText.innerHTML = `Don't have an account? <a href="javascript:void(0)" onclick="switchAuthMode('signup')">Sign Up Free</a>`;
+      } else {
+        loginForm.classList.add('hidden');
+        signupForm.classList.remove('hidden');
+        tabLogin.classList.remove('active');
+        tabSignup.classList.add('active');
+        authTitle.innerText = "Join AgriConnect";
+        authSubtitle.innerText = "Create your account to start farming smarter.";
+        footerText.innerHTML = `Already have an account? <a href="javascript:void(0)" onclick="switchAuthMode('login')">Login here</a>`;
+      }
+    }
+
+    function selectRole(role) {
+      window.selectedRole = role;
+      document.getElementById('role-farmer').classList.remove('selected');
+      document.getElementById('role-retailer').classList.remove('selected');
+      document.getElementById('role-' + role).classList.add('selected');
+
+      const farmerFields = document.getElementById('farmer-only-fields');
+      if (role === 'farmer') {
+        farmerFields.classList.remove('hidden');
+      } else {
+        farmerFields.classList.add('hidden');
+      }
+    }
+
+    // Check URL hash for signup
+    if (window.location.hash === '#signup') {
+        switchAuthMode('signup');
+    }
+  </script>
+</body>
+</html>

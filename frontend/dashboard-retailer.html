@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retailer Dashboard | AgriConnect</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <div class="s-logo">🌱</div>
+                <span>AgriConnect</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section-title">Retailer Portal</div>
+            <div class="nav-item active" onclick="switchDashboardTab('overview')">
+                <span class="nav-icon">📊</span> Overview
+            </div>
+            <div class="nav-item" onclick="switchDashboardTab('market')">
+                <span class="nav-icon">📈</span> Market Trends
+            </div>
+            
+            <div class="nav-section-title">Source Crops</div>
+            <div class="nav-item" onclick="switchDashboardTab('browse')">
+                <span class="nav-icon">🔍</span> Browse Crops
+            </div>
+            <div class="nav-item" onclick="switchDashboardTab('my-requests')">
+                <span class="nav-icon">📬</span> My Requests
+            </div>
+            <div class="nav-item" onclick="switchDashboardTab('my-bids')">
+                <span class="nav-icon">💰</span> My Bids
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info" onclick="switchDashboardTab('profile')">
+                <div class="user-avatar" id="user-initials">PR</div>
+                <div>
+                    <div class="user-name" id="user-display-name">Retailer Name</div>
+                    <div class="user-role">Retailer</div>
+                </div>
+            </div>
+            <button onclick="logout()" class="btn btn-secondary w-full mt-3 btn-sm">Logout</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="topbar-title" id="page-title">Retailer Dashboard</div>
+            </div>
+            <div class="topbar-right">
+                <div class="topbar-btn" onclick="toggleNotifications()">
+                    🔔 <span class="notif-badge hidden" id="notif-count">0</span>
+                </div>
+                <div class="topbar-btn" onclick="switchDashboardTab('profile')">⚙️</div>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <!-- OVERVIEW TAB -->
+            <section id="tab-overview" class="tab-panel active">
+                <div class="page-header">
+                    <h2>Welcome, <span id="hello-name">Retailer</span>!</h2>
+                    <p>Find fresh produce directly from farmers.</p>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-card blue">
+                        <div class="stat-card-icon">📬</div>
+                        <div class="stat-value" id="stats-total-requests">0</div>
+                        <div class="stat-label">Total Requests</div>
+                    </div>
+                    <div class="stat-card green">
+                        <div class="stat-card-icon">💰</div>
+                        <div class="stat-value" id="stats-active-bids">0</div>
+                        <div class="stat-label">Active Bids</div>
+                    </div>
+                    <div class="stat-card orange">
+                        <div class="stat-card-icon">✅</div>
+                        <div class="stat-value" id="stats-accepted">0</div>
+                        <div class="stat-label">Accepted Deals</div>
+                    </div>
+                    <div class="stat-card purple">
+                        <div class="stat-card-icon">🔔</div>
+                        <div class="stat-value" id="stats-notifs">0</div>
+                        <div class="stat-label">Unread Notifs</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header"><h4>Market Trends</h4></div>
+                        <div class="card-body">
+                           <div class="chart-wrapper">
+                                <canvas id="retailerPriceChart"></canvas>
+                           </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h4>Price Alerts</h4></div>
+                        <div class="card-body" id="retailer-price-alerts">
+                            <!-- Populated by JS -->
+                            <div class="loading-center"><div class="spinner"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-6">
+                    <div class="card-header"><h4>Recently Added Crops</h4></div>
+                    <div class="card-body">
+                         <div id="recent-crops-grid" class="listing-grid">
+                            <!-- Populated by JS -->
+                         </div>
+                         <button class="btn btn-outline w-full mt-4" onclick="switchDashboardTab('browse')">View All Crops</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BROWSE CROPS TAB -->
+            <section id="tab-browse" class="tab-panel">
+                <div class="page-header">
+                    <h2>Browse Fresh Produce</h2>
+                    <p>Direct from verified farmers across India.</p>
+                </div>
+                <div class="filter-bar">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="browse-search" class="form-control" placeholder="Search crop or location..." onkeyup="browseCrops()">
+                    </div>
+                    <select id="filter-state" class="form-control" onchange="browseCrops()">
+                        <option value="">All States</option>
+                        <option value="Punjab">Punjab</option>
+                        <option value="Haryana">Haryana</option>
+                        <option value="UP">Uttar Pradesh</option>
+                        <option value="Gujarat">Gujarat</option>
+                        <option value="MP">Madhya Pradesh</option>
+                    </select>
+                    <select id="filter-quality" class="form-control" onchange="browseCrops()">
+                        <option value="">All Quality</option>
+                        <option value="premium">Premium</option>
+                        <option value="standard">Standard</option>
+                        <option value="bulk">Bulk Grade</option>
+                    </select>
+                </div>
+                <div id="marketplace-grid" class="listing-grid mt-4">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- MY REQUESTS TAB -->
+            <section id="tab-my-requests" class="tab-panel">
+                <div class="page-header">
+                    <h2>My Purchase Requests</h2>
+                    <p>History of requests sent to farmers.</p>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div id="retailer-requests-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MY BIDS TAB -->
+            <section id="tab-my-bids" class="tab-panel">
+                <div class="page-header">
+                    <h2>My Bids</h2>
+                    <p>Manage your active bids on crop listings.</p>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div id="retailer-bids-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MARKET TRENDS TAB -->
+            <section id="tab-market" class="tab-panel">
+                 <div class="page-header">
+                    <h2>Market Price Tracker</h2>
+                    <p>Live Mandi rates for making better buying decisions.</p>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div id="retailer-market-prices">
+                             <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROFILE TAB -->
+            <section id="tab-profile" class="tab-panel">
+                 <div class="page-header">
+                    <h2>Profile Settings</h2>
+                    <p>Your business information and account security.</p>
+                </div>
+                <div class="dashboard-grid">
+                     <div class="card">
+                        <div class="card-header"><h4>Company/Personal Info</h4></div>
+                        <div class="card-body">
+                            <form id="retailer-profile-form">
+                                <div class="form-group">
+                                    <label class="form-label">Name</label>
+                                    <input type="text" id="r-profile-name" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Phone</label>
+                                    <input type="text" id="r-profile-phone" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Location</label>
+                                    <input type="text" id="r-profile-location" class="form-control">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                            </form>
+                        </div>
+                     </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Request/Bid Modal -->
+    <div class="modal-overlay" id="request-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h4 id="request-modal-title">Interested in this Crop?</h4>
+                <div class="modal-close" onclick="closeModal('request-modal')">✕</div>
+            </div>
+            <div class="modal-body">
+                <div id="request-listing-preview" class="mb-4" style="background:var(--bg); padding:16px; border-radius:var(--radius)">
+                    <!-- Preview HTML -->
+                </div>
+                
+                <div class="auth-tabs mb-4">
+                    <div class="auth-tab active" id="tab-request-buy" onclick="switchRequestMode('request')">Send Request</div>
+                    <div class="auth-tab" id="tab-bid-buy" onclick="switchRequestMode('bid')">Place Bid</div>
+                </div>
+
+                <form id="purchase-request-form">
+                    <div class="form-group">
+                        <label class="form-label">Quantity Interested</label>
+                        <input type="number" id="buy-qty" class="form-control" required>
+                    </div>
+                    <div class="form-group" id="offered-price-group">
+                        <label class="form-label">Offered Price / Unit (Optional)</label>
+                        <input type="number" id="buy-price" class="form-control" placeholder="Leave empty to use farmer's price">
+                    </div>
+                    <div class="form-group hidden" id="bid-amount-group">
+                        <label class="form-label">Your Bid Price / Unit (₹)</label>
+                        <input type="number" id="bid-amount" class="form-control" placeholder="Enter your best bid">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Message (Optional)</label>
+                        <textarea id="buy-message" class="form-control" rows="2" placeholder="Ask about quality, transport..."></textarea>
+                    </div>
+                    <input type="hidden" id="buy-listing-id">
+                    <button type="submit" class="btn btn-primary w-full" id="buy-submit-btn">Send Purchase Request</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification-panel" class="hidden" style="position:fixed; top:64px; right:20px; width:320px; background:white; z-index:100; box-shadow:var(--shadow-lg); border-radius:var(--radius); border:1px solid var(--border); max-height:400px; overflow-y:auto">
+        <div class="card-header flex-between">
+            <h5>Notifications</h5>
+            <button class="btn btn-ghost btn-sm" onclick="markAllNotificationsRead()" style="font-size:0.7rem">Mark all read</button>
+        </div>
+        <div id="notif-list-container">
+            <!-- Notifications populated by JS -->
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

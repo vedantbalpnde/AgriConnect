@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Dashboard | AgriConnect</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <div class="s-logo">🌱</div>
+                <span>AgriConnect</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <div class="nav-section-title">Overview</div>
+            <div class="nav-item active" onclick="switchDashboardTab('overview')">
+                <span class="nav-icon">📊</span> Dashboard
+            </div>
+            <div class="nav-item" onclick="switchDashboardTab('market')">
+                <span class="nav-icon">📈</span> Market Prices
+            </div>
+            
+            <div class="nav-section-title">Smart Tools</div>
+            <div class="nav-item" onclick="switchDashboardTab('recommendation')">
+                <span class="nav-icon">🌿</span> Crop Suggestion
+            </div>
+            <div class="nav-item" onclick="switchDashboardTab('calculator')">
+                <span class="nav-icon">💰</span> Profit Calculator
+            </div>
+            <div class="nav-item" onclick="switchDashboardTab('lifecycle')">
+                <span class="nav-icon">📅</span> Crop Lifecycle
+            </div>
+
+            <div class="nav-section-title">Marketplace</div>
+            <div class="nav-item" onclick="switchDashboardTab('listings')">
+                <span class="nav-icon">📦</span> My Listings
+            </div>
+            <div class="nav-item" onclick="switchDashboardTab('requests')">
+                <span class="nav-icon">📩</span> Requests <span class="badge-dot hidden" id="request-dot"></span>
+            </div>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="user-info" onclick="switchDashboardTab('profile')">
+                <div class="user-avatar" id="user-initials">RK</div>
+                <div>
+                    <div class="user-name" id="user-display-name">Farmer Name</div>
+                    <div class="user-role">Farmer</div>
+                </div>
+            </div>
+            <button onclick="logout()" class="btn btn-secondary w-full mt-3 btn-sm">Logout</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <div class="topbar-title" id="page-title">Farmer Dashboard</div>
+            </div>
+            <div class="topbar-right">
+                <div class="topbar-btn" onclick="toggleNotifications()">
+                    🔔 <span class="notif-badge hidden" id="notif-count">0</span>
+                </div>
+                <div class="topbar-btn" onclick="switchDashboardTab('profile')">⚙️</div>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <!-- OVERVIEW TAB -->
+            <section id="tab-overview" class="tab-panel active">
+                <div class="page-header">
+                    <h2>Welcome back, <span id="hello-name">Farmer</span>!</h2>
+                    <p>Here's what's happening on your farm today.</p>
+                </div>
+
+                <div class="stats-row">
+                    <div class="stat-card green">
+                        <div class="stat-card-icon">📦</div>
+                        <div class="stat-value" id="stats-active-listings">0</div>
+                        <div class="stat-label">Active Listings</div>
+                    </div>
+                    <div class="stat-card blue">
+                        <div class="stat-card-icon">💰</div>
+                        <div class="stat-value" id="stats-total-value">₹0</div>
+                        <div class="stat-label">Total Listing Value</div>
+                    </div>
+                    <div class="stat-card orange">
+                        <div class="stat-card-icon">📩</div>
+                        <div class="stat-value" id="stats-pending-requests">0</div>
+                        <div class="stat-label">Pending Requests</div>
+                    </div>
+                    <div class="stat-card purple">
+                        <div class="stat-card-icon">⚡</div>
+                        <div class="stat-value" id="stats-bids">0</div>
+                        <div class="stat-label">Active Bids</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header flex-between">
+                            <h4>Weather & Advice</h4>
+                            <span class="badge badge-info" id="weather-location">Loading...</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="weather-card">
+                                <div class="weather-main">
+                                    <div class="weather-icon" id="weather-icon">☀️</div>
+                                    <div class="weather-temp" id="weather-temp">--°C</div>
+                                    <div style="margin-left:auto; text-align:right">
+                                        <div id="weather-condition" style="font-weight:600">Sunny</div>
+                                        <div id="weather-advice" style="font-size:0.75rem; opacity:0.8">Operations ideal</div>
+                                    </div>
+                                </div>
+                                <div class="weather-details">
+                                    <div class="weather-detail">
+                                        <div class="wd-label">Humidity</div>
+                                        <div class="wd-value" id="weather-humidity">--%</div>
+                                    </div>
+                                    <div class="weather-detail">
+                                        <div class="wd-label">Wind</div>
+                                        <div class="wd-value" id="weather-wind">-- km/h</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h4>Quick Actions</h4>
+                        </div>
+                        <div class="card-body" style="display:flex; flex-direction:column; gap:12px">
+                            <button class="btn btn-primary w-full" onclick="openModal('create-listing-modal')">➕ Create New Listing</button>
+                            <button class="btn btn-outline w-full" onclick="switchDashboardTab('recommendation')">🌿 Get Crop Suggestions</button>
+                            <button class="btn btn-secondary w-full" onclick="switchDashboardTab('market')">📈 View Market Trends</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-6">
+                    <div class="card-header">
+                        <h4>Market Price Trends</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-wrapper">
+                            <canvas id="priceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MARKET PRICES TAB -->
+            <section id="tab-market" class="tab-panel">
+                <div class="page-header">
+                    <h2>Live Market Prices</h2>
+                    <p>Latest Mandi prices from across India.</p>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="filter-bar">
+                            <div class="search-box">
+                                <span class="search-icon">🔍</span>
+                                <input type="text" class="form-control" placeholder="Search crop..." onkeyup="filterMarketPrices(this.value)">
+                            </div>
+                        </div>
+                        <div id="market-prices-list">
+                            <!-- Prices populated by JS -->
+                            <div class="loading-center"><div class="spinner"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CROP RECOMMENDATION TAB -->
+            <section id="tab-recommendation" class="tab-panel">
+                <div class="page-header">
+                    <h2>Smart Crop Recommendation</h2>
+                    <p>AI-driven suggestions based on your data.</p>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-header"><h4>Soil & Environment</h4></div>
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">Soil Type</label>
+                                <select class="form-control" id="reco-soil">
+                                    <option value="loamy">Loamy</option>
+                                    <option value="clay">Clay</option>
+                                    <option value="sandy">Sandy</option>
+                                    <option value="black">Black</option>
+                                    <option value="alluvial">Alluvial</option>
+                                    <option value="laterite">Laterite</option>
+                                    <option value="red">Red</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Current Season</label>
+                                <select class="form-control" id="reco-season">
+                                    <option value="Kharif">Kharif (Monsoon)</option>
+                                    <option value="Rabi">Rabi (Winter)</option>
+                                    <option value="Zaid">Zaid (Summer)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Location</label>
+                                <input type="text" id="reco-location" class="form-control" placeholder="City or state, e.g. Nagpur, Maharashtra">
+                            </div>
+                            <button class="btn btn-primary w-full" onclick="getRecommendations()">Get AI Suggestions</button>
+                        </div>
+                    </div>
+                    <div id="recommendation-results" class="flex flex-direction-column gap-3">
+                        <div class="card w-full"><div class="card-body text-center text-muted">Select details and click "Get AI Suggestions"</div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROFIT CALCULATOR TAB -->
+            <section id="tab-calculator" class="tab-panel">
+                <div class="page-header">
+                    <h2>Profit Forecast Calculator</h2>
+                    <p>Estimate your returns before you start planting.</p>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="form-group">
+                                <label class="form-label">Select Crop</label>
+                                <select class="form-control" id="calc-crop">
+                                    <option value="Wheat">Wheat</option>
+                                    <option value="Rice">Rice</option>
+                                    <option value="Cotton">Cotton</option>
+                                    <option value="Tomato">Tomato</option>
+                                    <option value="Onion">Onion</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Land Size (Acres)</label>
+                                <input type="number" class="form-control" id="calc-land" placeholder="5">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Available Budget (₹)</label>
+                                <input type="number" class="form-control" id="calc-budget" placeholder="50000">
+                            </div>
+                            <button class="btn btn-primary w-full" onclick="calculateProfit()">Calculate ROI</button>
+                        </div>
+                    </div>
+                    <div id="calculator-result">
+                        <div class="card w-full"><div class="card-body text-center text-muted">Fill the form to see profit breakdown.</div></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CROP LIFECYCLE TAB -->
+            <section id="tab-lifecycle" class="tab-panel">
+                <div class="page-header">
+                    <h2>Crop Lifecycle Timeline</h2>
+                    <p>Track stages and get timely advice.</p>
+                </div>
+                <div class="card">
+                     <div class="card-header">
+                        <div class="flex-between">
+                            <select class="form-control" id="lifecycle-crop-select" style="max-width:200px" onchange="loadLifecycle(this.value)">
+                                <option value="Wheat">Wheat</option>
+                                <option value="Rice">Rice</option>
+                            </select>
+                            <span class="badge badge-success">Active Cycle</span>
+                        </div>
+                     </div>
+                     <div class="card-body">
+                        <div class="timeline" id="lifecycle-timeline">
+                            <!-- Timeline populated by JS -->
+                        </div>
+                     </div>
+                </div>
+            </section>
+
+            <!-- MY LISTINGS TAB -->
+            <section id="tab-listings" class="tab-panel">
+                <div class="page-header flex-between">
+                    <div>
+                        <h2>My Crop Listings</h2>
+                        <p>Manage your crops available in the marketplace.</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="openModal('create-listing-modal')">➕ New Listing</button>
+                </div>
+                <div id="my-listings-grid" class="listing-grid">
+                    <!-- Listings populated by JS -->
+                </div>
+            </section>
+
+            <!-- REQUESTS TAB -->
+            <section id="tab-requests" class="tab-panel">
+                <div class="page-header">
+                    <h2>Buyer Requests & Bids</h2>
+                    <p>Requests from retailers wanting to buy your crops.</p>
+                </div>
+                <div class="card">
+                    <div class="card-body">
+                        <div id="all-requests-list">
+                            <!-- Table populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROFILE TAB -->
+            <section id="tab-profile" class="tab-panel">
+                <div class="page-header">
+                    <h2>My Profile</h2>
+                    <p>Manage your account details and farm settings.</p>
+                </div>
+                <div class="dashboard-grid">
+                     <div class="card">
+                        <div class="card-header"><h4>Personal Information</h4></div>
+                        <div class="card-body">
+                            <form id="profile-form">
+                                <div class="form-group">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" id="profile-name" class="form-control">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="text" id="profile-phone" class="form-control">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">City</label>
+                                        <input type="text" id="profile-city" class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">State</label>
+                                        <input type="text" id="profile-state" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label class="form-label">Land Size</label>
+                                        <input type="number" id="profile-land" class="form-control">
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Soil Type</label>
+                                        <select id="profile-soil" class="form-control">
+                                            <option value="loamy">Loamy</option>
+                                            <option value="clay">Clay</option>
+                                            <option value="sandy">Sandy</option>
+                                            <option value="black">Black</option>
+                                            <option value="alluvial">Alluvial</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Update Profile</button>
+                            </form>
+                        </div>
+                     </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Create Listing Modal -->
+    <div class="modal-overlay" id="create-listing-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h4>Create New Crop Listing</h4>
+                <div class="modal-close" onclick="closeModal('create-listing-modal')">✕</div>
+            </div>
+            <div class="modal-body">
+                <form id="create-listing-form">
+                    <div class="form-group">
+                        <label class="form-label">Crop Name</label>
+                        <input type="text" id="list-crop-name" class="form-control" placeholder="e.g. Wheat (Sonalika)" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Quantity</label>
+                            <input type="number" id="list-qty" class="form-control" placeholder="50" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Unit</label>
+                            <select id="list-unit" class="form-control">
+                                <option value="quintal">Quintal</option>
+                                <option value="kg">KG</option>
+                                <option value="tonne">Tonne</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Price per Unit (₹)</label>
+                        <input type="number" id="list-price" class="form-control" placeholder="2200" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Description (Optional)</label>
+                        <textarea id="list-desc" class="form-control" rows="3" placeholder="Quality, harvest date, organic info..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full">Publish Listing</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Sidebar (simple implementation) -->
+    <div id="notification-panel" class="hidden" style="position:fixed; top:64px; right:20px; width:320px; background:white; z-index:100; box-shadow:var(--shadow-lg); border-radius:var(--radius); border:1px solid var(--border); max-height:400px; overflow-y:auto">
+        <div class="card-header flex-between">
+            <h5>Notifications</h5>
+            <button class="btn btn-ghost btn-sm" onclick="markAllNotificationsRead()" style="font-size:0.7rem">Mark all read</button>
+        </div>
+        <div id="notif-list-container">
+            <!-- Notifications populated by JS -->
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>
